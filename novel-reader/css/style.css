@@ -1,0 +1,430 @@
+/* 基础样式重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 浅色模式（默认） */
+:root {
+    --bg-color: #f5f5f0;
+    --text-color: #333;
+    --header-bg: #8b4513;
+    --header-text: #fff;
+    --card-bg: #fff;
+    --border-color: #d4c4b0;
+    --link-color: #8b4513;
+    --link-hover: #a0522d;
+    --shadow: rgba(0, 0, 0, 0.1);
+    --chapter-hover: #f9f6f0;
+}
+
+/* 深色模式 */
+[data-theme="dark"] {
+    --bg-color: #1a1a2e;
+    --text-color: #e0e0e0;
+    --header-bg: #16213e;
+    --header-text: #f0f0f0;
+    --card-bg: #252542;
+    --border-color: #3a3a5c;
+    --link-color: #7ec8e3;
+    --link-hover: #a8d8ea;
+    --shadow: rgba(0, 0, 0, 0.3);
+    --chapter-hover: #2a2a4a;
+}
+
+/* 护眼模式 */
+[data-theme="sepia"] {
+    --bg-color: #f4ecd8;
+    --text-color: #5c4b37;
+    --header-bg: #8b7355;
+    --header-text: #fff;
+    --card-bg: #fdf6e3;
+    --border-color: #d4c9b0;
+    --link-color: #8b6914;
+    --link-hover: #a67c00;
+    --shadow: rgba(139, 105, 20, 0.15);
+    --chapter-hover: #f0e6d2;
+}
+
+body {
+    font-family: "SimSun", "STSong", "宋体", serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.8;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* 主题切换器 */
+.theme-switcher {
+    text-align: right;
+    margin-bottom: 20px;
+    padding: 10px;
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px var(--shadow);
+}
+
+.theme-switcher label {
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.theme-switcher select {
+    padding: 8px 15px;
+    border: 2px solid var(--border-color);
+    border-radius: 5px;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.theme-switcher select:hover {
+    border-color: var(--link-color);
+}
+
+/* 书籍头部 */
+.book-header {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 15px var(--shadow);
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+.book-cover {
+    flex-shrink: 0;
+}
+
+.cover-placeholder {
+    width: 180px;
+    height: 240px;
+    background: linear-gradient(135deg, var(--header-bg) 0%, #654321 100%);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: bold;
+    text-align: center;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px var(--shadow);
+    writing-mode: vertical-rl;
+    letter-spacing: 10px;
+}
+
+.book-info {
+    flex: 1;
+}
+
+.book-title {
+    font-size: 36px;
+    color: var(--header-bg);
+    margin-bottom: 10px;
+    font-weight: bold;
+    letter-spacing: 5px;
+}
+
+.book-author {
+    font-size: 18px;
+    color: var(--text-color);
+    margin-bottom: 20px;
+    opacity: 0.8;
+}
+
+.book-author span {
+    color: var(--link-color);
+    font-weight: bold;
+}
+
+.book-intro h3 {
+    font-size: 20px;
+    color: var(--header-bg);
+    margin-bottom: 10px;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 5px;
+}
+
+.book-intro p {
+    text-indent: 2em;
+    margin-bottom: 10px;
+    text-align: justify;
+}
+
+/* 目录 */
+.catalog {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 4px 15px var(--shadow);
+}
+
+.catalog-title {
+    text-align: center;
+    font-size: 28px;
+    color: var(--header-bg);
+    margin-bottom: 25px;
+    letter-spacing: 10px;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+.catalog-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--header-bg), transparent);
+}
+
+.chapter-list {
+    list-style: none;
+}
+
+.chapter-item {
+    border-bottom: 1px dashed var(--border-color);
+    transition: background-color 0.3s ease;
+}
+
+.chapter-item:last-child {
+    border-bottom: none;
+}
+
+.chapter-item:hover {
+    background-color: var(--chapter-hover);
+}
+
+.chapter-link {
+    display: flex;
+    align-items: center;
+    padding: 18px 20px;
+    text-decoration: none;
+    color: var(--text-color);
+    transition: all 0.3s ease;
+}
+
+.chapter-link:hover {
+    color: var(--link-color);
+    transform: translateX(10px);
+}
+
+.chapter-num {
+    font-weight: bold;
+    color: var(--header-bg);
+    margin-right: 20px;
+    font-size: 16px;
+    min-width: 60px;
+}
+
+.chapter-name {
+    font-size: 18px;
+    letter-spacing: 1px;
+}
+
+/* 页脚 */
+.footer {
+    text-align: center;
+    padding: 30px;
+    margin-top: 30px;
+    color: var(--text-color);
+    opacity: 0.7;
+    font-size: 14px;
+}
+
+/* 章节内容页样式 */
+.chapter-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.chapter-header h1 {
+    font-size: 28px;
+    color: var(--header-bg);
+    margin-bottom: 10px;
+    letter-spacing: 3px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 15px;
+    color: var(--link-color);
+    text-decoration: none;
+    font-size: 14px;
+    padding: 8px 20px;
+    border: 1px solid var(--link-color);
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+.back-link:hover {
+    background-color: var(--link-color);
+    color: #fff;
+}
+
+.chapter-content {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    padding: 40px;
+    box-shadow: 0 4px 15px var(--shadow);
+    margin-bottom: 30px;
+}
+
+.chapter-illustration {
+    text-align: center;
+    margin: 30px 0;
+    padding: 20px;
+    background-color: var(--bg-color);
+    border-radius: 8px;
+}
+
+.chapter-illustration img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px var(--shadow);
+}
+
+.illustration-caption {
+    margin-top: 10px;
+    font-size: 14px;
+    color: var(--text-color);
+    opacity: 0.8;
+    font-style: italic;
+}
+
+.content-text {
+    font-size: 18px;
+    line-height: 2;
+    text-align: justify;
+}
+
+.content-text p {
+    text-indent: 2em;
+    margin-bottom: 1.5em;
+}
+
+/* 导航按钮 */
+.chapter-nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+}
+
+.nav-btn {
+    padding: 12px 25px;
+    background-color: var(--header-bg);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    font-size: 14px;
+}
+
+.nav-btn:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+.nav-btn.disabled {
+    background-color: var(--border-color);
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* 阅读进度条 */
+.reading-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--header-bg), var(--link-color));
+    z-index: 1000;
+    transition: width 0.1s ease;
+}
+
+/* 字体大小控制 */
+.font-size-control {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    background-color: var(--card-bg);
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px var(--shadow);
+    display: flex;
+    gap: 10px;
+    z-index: 100;
+}
+
+.font-btn {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.font-btn:hover {
+    background-color: var(--header-bg);
+    color: #fff;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .book-header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .cover-placeholder {
+        width: 150px;
+        height: 200px;
+        font-size: 24px;
+    }
+
+    .book-title {
+        font-size: 28px;
+    }
+
+    .chapter-link {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+
+    .chapter-num {
+        margin-right: 0;
+    }
+
+    .chapter-content {
+        padding: 20px;
+    }
+
+    .content-text {
+        font-size: 16px;
+    }
+}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>三国演义 - 在线阅读</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 主题切换 -->
+        <div class="theme-switcher">
+            <label for="theme-select">阅读主题：</label>
+            <select id="theme-select">
+                <option value="light">浅色模式</option>
+                <option value="dark">深色模式</option>
+                <option value="sepia">护眼模式</option>
+            </select>
+        </div>
+
+        <!-- 书籍信息 -->
+        <header class="book-header">
+            <div class="book-cover">
+                <div class="cover-placeholder">三国演义</div>
+            </div>
+            <div class="book-info">
+                <h1 class="book-title">三国演义</h1>
+                <p class="book-author">作者：<span>罗贯中</span></p>
+                <div class="book-intro">
+                    <h3>作品简介</h3>
+                    <p>《三国演义》是中国古典四大名著之一，是中国第一部长篇章回体历史演义小说，全名为《三国志通俗演义》（又称《三国志演义》），作者是元末明初的著名小说家罗贯中。</p>
+                    <p>小说描写了从东汉末年到西晋初年之间近百年的历史风云，以描写战争为主，诉说了东汉末年的群雄割据混战和魏、蜀、吴三国之间的政治和军事斗争，最终司马炎一统三国，建立晋朝的故事。反映了三国时代各类社会斗争与矛盾的转化，并概括了这一时代的历史巨变，塑造了一群叱咤风云的三国英雄人物。</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- 目录 -->
+        <main class="catalog">
+            <h2 class="catalog-title">目 录</h2>
+            <ul class="chapter-list">
+                <li class="chapter-item">
+                    <a href="chapters/chapter1.html" class="chapter-link">
+                        <span class="chapter-num">第一回</span>
+                        <span class="chapter-name">宴桃园豪杰三结义 斩黄巾英雄首立功</span>
+                    </a>
+                </li>
+                <li class="chapter-item">
+                    <a href="chapters/chapter2.html" class="chapter-link">
+                        <span class="chapter-num">第二回</span>
+                        <span class="chapter-name">张翼德怒鞭督邮 何国舅谋诛宦竖</span>
+                    </a>
+                </li>
+                <li class="chapter-item">
+                    <a href="chapters/chapter3.html" class="chapter-link">
+                        <span class="chapter-num">第三回</span>
+                        <span class="chapter-name">议温明董卓叱丁原 馈金珠李肃说吕布</span>
+                    </a>
+                </li>
+                <li class="chapter-item">
+                    <a href="chapters/chapter4.html" class="chapter-link">
+                        <span class="chapter-num">第四回</span>
+                        <span class="chapter-name">废汉帝陈留践位 谋董贼孟德献刀</span>
+                    </a>
+                </li>
+                <li class="chapter-item">
+                    <a href="chapters/chapter5.html" class="chapter-link">
+                        <span class="chapter-num">第五回</span>
+                        <span class="chapter-name">发矫诏诸镇应曹公 破关兵三英战吕布</span>
+                    </a>
+                </li>
+            </ul>
+        </main>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>古典名著在线阅读 | 传承中华文化</p>
+        </footer>
+    </div>
+
+    <script src="js/theme.js"></script>
+</body>
+</html>
